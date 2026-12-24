@@ -9,16 +9,12 @@ Requires macOS 14 or later.
 
 1. Download `Tickler-<version>.dmg` from the [latest release](https://github.com/bgebhardt/tickler-releases/releases/latest).
 2. Open the DMG and drag **Tickler for Reminders** to **Applications**.
-3. Clear the macOS quarantine flag. These builds aren't notarized (there's no Apple Developer ID),
-   so macOS blocks the first launch. Run this once in Terminal:
+3. Launch Tickler. When it asks for access to Reminders, click **Allow**.
 
-   ```bash
-   xattr -cr /Applications/Tickler.app
-   ```
-
-   Or open the app once, then go to **System Settings → Privacy & Security** and click
-   **Open Anyway**.
-4. Launch Tickler. When it asks for access to Reminders, click **Allow**.
+Releases from 0.24.2 onward are signed with Developer ID and notarized by Apple. Older
+non-notarized releases, including 0.24.1, may require you to open the app once and then choose
+**System Settings → Privacy & Security → Open Anyway**, or clear its quarantine flag with
+`xattr -cr /Applications/Tickler.app`.
 
 ### Reminders permission
 
@@ -28,15 +24,17 @@ Tickler can't see your reminders until you allow access. If you clicked *Don't A
 ## Install the command-line tool (optional)
 
 1. Download `tickler-cli-<version>.zip` from the latest release and unzip it.
-2. Clear the quarantine flag and move it onto your `PATH`:
+2. Move it onto your `PATH`:
 
    ```bash
-   xattr -d com.apple.quarantine ./tickler
    mkdir -p ~/bin && mv ./tickler ~/bin/
    ```
 
 3. Run `tickler` once. It asks for Reminders access separately from the app, and after you allow it,
    it works from any terminal, IDE or script.
+
+The CLI in releases from 0.24.2 onward is notarized. For an older non-notarized download, clear its
+quarantine flag once with `xattr -d com.apple.quarantine ./tickler` after unzipping it.
 
 ## Updates
 
